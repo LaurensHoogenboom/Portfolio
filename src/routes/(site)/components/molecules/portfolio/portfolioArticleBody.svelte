@@ -122,6 +122,16 @@
 		{/if}
 	{/if}
 
+	{#if b.type == 'slider' && b.data.slides?.length}
+		<Slider
+			slides={b.data.slides.map((s: { id: string; file: { url: string }; caption: string }) => ({
+				id: s.id,
+				imgUrl: s.file.url,
+				caption: s.caption
+			}))}
+		/>
+	{/if}
+
 	{#if b.type == 'list' && b.data.style == 'unordered'}
 		<ul>
 			{#each b.data.items as i}
